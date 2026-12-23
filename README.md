@@ -63,6 +63,25 @@ Other scripts:
 3. Click **Load Temporary Add-on…** and choose `.output/firefox-mv2/manifest.json`.
 4. Open ClaimCove from the toolbar and enable a store in Settings.
 
+### Load from a zip (no build needed)
+
+1. Unzip the build for your browser:
+   - Chrome / Edge / Brave: `claimcove-chrome-mv3.zip`
+   - Firefox: `claimcove-firefox-mv2.zip`
+2. Chrome / Edge / Brave: open `chrome://extensions`, turn on **Developer
+   mode**, click **Load unpacked**, and choose the unzipped folder (the one with
+   `manifest.json`).
+3. Firefox: open `about:debugging#/runtime/this-firefox`, click **Load
+   Temporary Add-on…**, and choose `manifest.json` in the unzipped folder.
+4. Open ClaimCove from the toolbar (pin it from the extensions menu if it is
+   hidden). The Settings page opens on first install.
+5. Sign in to the store in your normal browser window first (Epic or Steam),
+   then come back to Settings and turn that store on. The browser asks for
+   access to that store's site; allow it.
+
+Firefox temporary add-ons are removed when the browser closes. Load it again
+after a restart.
+
 ---
 
 ## No data leaves your browser
@@ -347,9 +366,14 @@ npm test
   storage subscriptions. `tests/mocks/browser.ts` provides the in-memory
   `webextension-polyfill` fake.
 
-The checks are unit tests only. Store page selectors (Epic, Steam), real
-checkout flows and the three UI surfaces were not verified against live store
-accounts in this environment.
+The automated checks are unit tests only. The built extension was also loaded
+in real Chrome (fresh profile, headless) against the live Epic and Steam sites
+to test the signed-out paths: login probe, Check Now, Claim Now skipping stores
+that are not signed in, the Steam claim login-redirect handling, "Test
+connection" and the in-page card. A claim with a signed-in account was not
+verified (no test accounts), Epic's checkout could not be observed (its store
+pages answered with a bot check from the test machine), and Firefox was not
+run.
 
 ---
 
