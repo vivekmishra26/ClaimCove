@@ -1,0 +1,21 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "skipLibCheck": true
+  },
+  "include": [
+    "entrypoints/**/*",
+    "components/**/*",
+    "lib/**/*",
+    "tests/**/*",
+    "scripts/**/*",
+    "wxt.config.ts",
+    "vitest.config.ts",
+    "tailwind.config.ts",
+    ".wxt/wxt.d.ts",
+    ".wxt/types/**/*.d.ts"
+  ]
+}

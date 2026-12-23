@@ -1,0 +1,68 @@
+@import '../../assets/glass.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 420px;
+  background: #0b1220;
+  color: rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+}
+
+/* Fixed-size glass popup: 420px wide, max-height 600px. */
+.cc-popup {
+  width: 420px;
+  height: 600px;
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cc-popup-scroll {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Thin glass edge so the popup reads as one surface. */
+.cc-popup-edge {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.cc-game-row + .cc-game-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.cc-game-row {
+  transition: background-color 140ms ease;
+}
+
+.cc-game-row:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.cc-store-card {
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    background-color 140ms ease;
+}
+
+.cc-store-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.cc-toast-position {
+  bottom: 44px;
+}

@@ -1,0 +1,145 @@
+@import '../../assets/glass.css';
+
+/* In-page glass card: same tokens as the popup, smaller scale (12px padding, 14px radius). */
+.cc-card-wrap {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2147483000;
+  pointer-events: none;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.cc-card-wrap > * {
+  pointer-events: auto;
+}
+
+.cc-card,
+.cc-card * {
+  box-sizing: border-box;
+}
+
+.cc-card {
+  position: relative;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  overflow: hidden;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 1.4;
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(124, 92, 255, 0.3), transparent 55%),
+    radial-gradient(110% 110% at 100% 100%, rgba(76, 201, 240, 0.2), transparent 55%),
+    linear-gradient(160deg, rgba(11, 18, 32, 0.82), rgba(27, 31, 59, 0.82));
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: cc-card-in 180ms ease-out;
+}
+
+.cc-card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -20% auto -20%;
+  height: 120%;
+  background:
+    radial-gradient(40% 50% at 25% 30%, rgba(124, 92, 255, 0.45), transparent 70%),
+    radial-gradient(40% 50% at 80% 60%, rgba(76, 201, 240, 0.35), transparent 70%);
+  filter: blur(22px);
+  opacity: 0.55;
+  pointer-events: none;
+  animation: cc-aurora 18s ease-in-out infinite;
+}
+
+.cc-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cc-card-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  margin: 0;
+}
+
+.cc-card-sub {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cc-card-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cc-card-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.cc-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.cc-card-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: #c7d2fe;
+}
+
+.cc-card-dismiss {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.55);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cc-card-dismiss:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@keyframes cc-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-card,
+  .cc-card::before {
+    animation: none !important;
+  }
+}
